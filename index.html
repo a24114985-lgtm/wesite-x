@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flavor Street — Street Food, Premium Taste</title>
+<meta name="description" content="Flavor Street — Fresh BBQ, burgers, pizza & bakery. Order on WhatsApp, fast delivery in Gojra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span id="topbarHours">Open Today • 12:00 PM – 11:00 PM</span>
+  <span class="topbar-dot">•</span>
+  <a id="topbarWhats" href="#" target="_blank" rel="noopener">WhatsApp Order →</a>
+</div>
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <div class="wrap header-in">
+    <a href="#home" class="logo">
+      <span class="logo-mark">FS</span>
+      <span class="logo-text"><b id="logoName">Flavor Street</b><small>Street Food • Premium Taste</small></span>
+    </a>
+    <nav class="nav" id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#deals">Deals</a>
+      <a href="#menu-card">Menu Card</a>
+      <a href="#updates">Updates</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#location">Location</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" onclick="scrollToOrder()" aria-label="View order">🛒 <span>Order</span> <em id="cartCount">0</em></button>
+      <button class="burger" id="burgerBtn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#home">Home</a><a href="#menu">Menu</a><a href="#deals">Deals</a><a href="#menu-card">Menu Card</a><a href="#updates">Updates</a><a href="#reviews">Reviews</a><a href="#order">Order Now</a><a href="#location">Location</a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="wrap hero-in">
+    <span class="hero-badge" id="heroBadge">★ 4.9 • 2,400+ Happy Customers</span>
+    <h1><span id="heroTitle">Street Food,</span><br><span class="gold" id="heroTitleGold">Premium Taste.</span></h1>
+    <p id="heroSubtitle">Fresh BBQ, juicy burgers, oven-hot pizza aur bakery ke meethay — sab kuch ek hi jagah, garam aur fresh. Abhi order karo, garma-garam delivery pao.</p>
+    <div class="hero-cta">
+      <a href="#order" class="btn btn-gold">Order Now →</a>
+      <a href="#menu" class="btn btn-ghost">View Menu</a>
+    </div>
+    <div class="hero-stats">
+      <div><b id="statItems">24+</b><span>Menu Items</span></div>
+      <div><b>30-40 min</b><span>Avg Delivery</span></div>
+      <div><b id="statRadius">8 km</b><span>Delivery Area</span></div>
+      <div><b>4.9 ★</b><span>Customer Rating</span></div>
+    </div>
+  </div>
+  <div class="hero-scroll">↓ Scroll for Menu</div>
+</section>
+
+<!-- MENU -->
+<section class="section" id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">OUR MENU</span>
+      <h2>Fresh, Garam & <span class="gold">Full of Flavour</span></h2>
+      <p>Category select karo, item add karo, aur neeche Order section me bill live dekho.</p>
+    </div>
+    <div class="menu-tools">
+      <input id="menuSearch" type="search" placeholder="Search — burger, pizza, BBQ..." oninput="onMenuSearch(this.value)">
+      <select id="sortSelect" onchange="onSortChange(this.value)">
+        <option value="featured">Featured</option>
+        <option value="price-low">Price: Low → High</option>
+        <option value="price-high">Price: High → Low</option>
+        <option value="name">Name A → Z</option>
+      </select>
+    </div>
+    <div class="chips" id="categoryChips"></div>
+    <div class="grid" id="menuGrid"></div>
+    <p class="empty" id="menuEmpty" style="display:none">Is category me koi item nahi mila. Admin se item add karwayein.</p>
+  </div>
+</section>
+
+<!-- DEALS -->
+<section class="section section-alt" id="deals">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">LIMITED TIME</span>
+      <h2>Deals & <span class="gold">Offers</span></h2>
+      <p>Family deals aur combo offers — paisa bachao, taste barhao.</p>
+    </div>
+    <div class="grid grid-3" id="dealsGrid"></div>
+    <p class="empty" id="dealsEmpty" style="display:none">Abhi koi active deal nahi hai. Baad me dobara check karo.</p>
+  </div>
+</section>
+
+<!-- MENU CARD -->
+<section class="section" id="menu-card">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">FULL MENU CARD</span>
+      <h2>Ek Nazar Me <span class="gold">Poora Menu</span></h2>
+      <p>Menu Card ki photo — screenshot le lo ya neeche se WhatsApp par order karo.</p>
+    </div>
+    <div class="menu-card-box">
+      <img id="menuCardImg" src="" alt="Flavor Street Menu Card" onerror="this.style.display='none';document.getElementById('menuCardFallback').style.display='flex'">
+      <div class="menu-card-fallback" id="menuCardFallback" style="display:none">
+        <span>🍽️</span><b>Flavor Street Menu Card</b><p>Admin panel se Menu Card image yahan lagayegi.</p>
+      </div>
+      <div class="menu-card-actions">
+        <button class="btn btn-gold" onclick="openMenuCard()">Full Size Dekho</button>
+        <a class="btn btn-ghost" id="menuCardWhats" href="#" target="_blank" rel="noopener">WhatsApp Par Mango</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UPDATES -->
+<section class="section section-alt" id="updates">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">FRESH UPDATES</span>
+      <h2>New Dishes, <span class="gold">New Vibes</span></h2>
+    </div>
+    <div class="grid grid-3" id="updatesGrid"></div>
+    <p class="empty" id="updatesEmpty" style="display:none">Abhi koi update nahi hai.</p>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">CUSTOMER LOVE</span>
+      <h2>Log Kya <span class="gold">Kehtay Hain</span></h2>
+      <p>Sirf approved reviews yahan dikhtay hain. Apna review bhejo — approve honay ke baad publish hoga.</p>
+    </div>
+    <div class="reviews-layout">
+      <div>
+        <div class="grid" id="reviewsGrid"></div>
+        <p class="empty" id="reviewsEmpty" style="display:none">Abhi koi review nahi hai. Pehla review tum likho!</p>
+      </div>
+      <form class="card form-card" id="reviewForm" onsubmit="submitReview(event)">
+        <h3>Apna Review Likho</h3>
+        <label>Apna Naam <input id="revName" required placeholder="e.g. Asadullah" maxlength="50"></label>
+        <label>Rating
+          <select id="revRating"><option value="5">★★★★★ (5) — Zabardast</option><option value="4">★★★★ (4) — Acha</option><option value="3">★★★ (3) — Theek</option><option value="2">★★ (2)</option><option value="1">★ (1)</option></select>
+        </label>
+        <label>Review <textarea id="revText" required placeholder="Taste, delivery aur service kaisi lagi?" rows="4" maxlength="500"></textarea></label>
+        <button class="btn btn-gold w-full" type="submit" id="revBtn">Review Bhejo (Pending)</button>
+        <small class="muted">Review pehle pending me jayega. Owner approve karega to yahan show hoga.</small>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="section section-alt" id="order">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">ORDER NOW</span>
+      <h2>Apna Order <span class="gold">Banao</span></h2>
+      <p>Menu se Add karo, quantity set karo, aur WhatsApp par ek click me order bhejo.</p>
+    </div>
+    <div class="order-layout">
+      <div class="card">
+        <div class="order-head"><h3>🛒 Your Order</h3><button class="link-btn" onclick="clearCart()">Clear All</button></div>
+        <div id="cartList"></div>
+        <p class="empty" id="cartEmpty">Cart khali hai. Upar Menu se koi item Add karo.</p>
+        <div class="order-type">
+          <button type="button" class="otype active" id="typeDelivery" onclick="setOrderType('delivery')">🚚 Delivery</button>
+          <button type="button" class="otype" id="typePickup" onclick="setOrderType('pickup')">🏃 Pickup</button>
+        </div>
+        <div class="form-grid">
+          <label>Apna Naam <input id="custName" placeholder="Full name" maxlength="60"></label>
+          <label>Phone <input id="custPhone" placeholder="03xx-xxxxxxx" maxlength="20"></label>
+          <label class="full">Delivery Address <input id="custAddress" placeholder="Ghar / shop address, Gojra" maxlength="120"></label>
+          <label class="full">Note (optional) <input id="custNote" placeholder="e.g. Kam mirch, extra sauce" maxlength="120"></label>
+        </div>
+      </div>
+      <div class="card bill-card">
+        <h3>🧾 Live Bill</h3>
+        <div class="bill-row"><span>Items Total</span><b id="billSubtotal">Rs. 0</b></div>
+        <div class="bill-row"><span>Delivery Fee</span><b id="billDelivery">Rs. 0</b></div>
+        <div class="bill-row"><span>Free delivery above</span><span id="billFreeInfo">Rs. 3,000</span></div>
+        <div class="bill-row total"><span>Total</span><b id="billTotal">Rs. 0</b></div>
+        <div class="bill-note" id="billNote">Minimum order Rs. 500 hai.</div>
+        <button class="btn btn-whats w-full" id="whatsBtn" onclick="sendWhatsAppOrder()">💬 WhatsApp Par Order Bhejo</button>
+        <button class="btn btn-ghost w-full" onclick="copyOrderText()">📋 Order Text Copy Karo</button>
+        <small class="muted">WhatsApp khulega, message pehle se likha hoga. Sirf Send dabana hai.</small>
+        <div class="pay-note"><b>Payment:</b> Cash on Delivery • JazzCash / Easypaisa (WhatsApp par confirm karo)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="section" id="location">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">VISIT US</span>
+      <h2>Location, Delivery <span class="gold">& Hours</span></h2>
+    </div>
+    <div class="loc-layout">
+      <div class="card">
+        <h3>📍 Address</h3>
+        <p id="locAddress">Main Boulevard, Gojra, Punjab, Pakistan</p>
+        <a class="btn btn-gold" id="locMapsBtn" href="#" target="_blank" rel="noopener">Google Maps Kholo →</a>
+        <h3 style="margin-top:22px">🚚 Delivery Rules</h3>
+        <ul class="rules" id="deliveryRules"></ul>
+      </div>
+      <div class="card">
+        <h3>🕒 Opening / Closing Hours</h3>
+        <table class="hours-table" id="hoursTable"></table>
+        <p class="open-status" id="openStatus">Checking...</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div><b class="footer-logo">Flavor Street</b><p>Street Food, Premium Taste. Fresh, garam aur honest prices.</p><p class="muted" id="footerAddress">Main Boulevard, Gojra, Punjab</p></div>
+    <div><b>Quick Links</b><a href="#menu">Menu</a><a href="#deals">Deals</a><a href="#reviews">Reviews</a><a href="#order">Order Now</a></div>
+    <div><b>Contact</b><a id="footerWhats" href="#" target="_blank" rel="noopener">WhatsApp Order</a><a id="footerMaps" href="#" target="_blank" rel="noopener">Google Maps</a><span class="muted" id="footerHours">Open Daily • 12 PM – 11 PM</span></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year">2026</span> Flavor Street. All rights reserved.</span>
+    <button class="admin-link" id="adminLoginBtn" onclick="openAdminLogin()">Admin Login</button>
+  </div>
+</footer>
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="modal" id="loginModal" style="display:none">
+  <div class="modal-card">
+    <button class="modal-x" onclick="closeAdminLogin()">✕</button>
+    <h2>Admin Login</h2>
+    <p class="muted">Sirf owner login kar sakta hai. Supabase Auth se secure hai.</p>
+    <form onsubmit="adminLogin(event)">
+      <label>Email <input id="adminEmail" type="email" required placeholder="owner@email.com" autocomplete="email"></label>
+      <label>Password <input id="adminPass" type="password" required placeholder="••••••••" autocomplete="current-password"></label>
+      <button class="btn btn-gold w-full" type="submit" id="loginBtn">Login → Dashboard</button>
+    </form>
+    <p class="muted small" id="loginError" style="display:none"></p>
+    <p class="muted small">Sign-up public ke liye band rakho. Owner account Supabase Dashboard se manually banao.</p>
+    <button class="link-btn" onclick="copySQL()">📋 Supabase SQL Copy Karo</button>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="admin" id="adminPanel" style="display:none">
+  <div class="admin-top">
+    <div><b>Flavor Street — Owner Dashboard</b><small id="adminUserEmail">Owner</small></div>
+    <div class="admin-top-btns">
+      <button class="btn btn-ghost" onclick="copySQL()">Copy SQL</button>
+      <button class="btn btn-ghost" onclick="viewSite()">View Site</button>
+      <button class="btn btn-gold" onclick="adminLogout()">Logout</button>
+    </div>
+  </div>
+  <div class="admin-tabs" id="adminTabs">
+    <button class="atab active" data-tab="menu" onclick="switchAdminTab('menu')">🍔 Menu & Categories</button>
+    <button class="atab" data-tab="deals" onclick="switchAdminTab('deals')">🔥 Deals</button>
+    <button class="atab" data-tab="menucard" onclick="switchAdminTab('menucard')">🪧 Menu Card</button>
+    <button class="atab" data-tab="updates" onclick="switchAdminTab('updates')">📣 Updates</button>
+    <button class="atab" data-tab="reviews" onclick="switchAdminTab('reviews')">⭐ Reviews <em id="pendingCount">0</em></button>
+    <button class="atab" data-tab="settings" onclick="switchAdminTab('settings')">⚙️ Store & Hours</button>
+  </div>
+
+  <div class="admin-body wrap">
+    <!-- MENU TAB -->
+    <div class="atab-panel" id="panel-menu">
+      <div class="admin-grid">
+        <div class="card">
+          <h3>Categories</h3>
+          <div class="inline-form"><input id="newCatName" placeholder="New category — e.g. Burgers"><button class="btn btn-gold" onclick="addCategory()">Add Category</button></div>
+          <div id="adminCatList"></div>
+          <small class="muted">Category delete karne se uske items bhi list se hat jayenge (items delete nahi hongay agar unka category_name same hai to wo uncategorized dikhengay).</small>
+        </div>
+        <div class="card">
+          <h3 id="menuFormTitle">New Menu Item</h3>
+          <input type="hidden" id="editMenuId">
+          <div class="form-grid">
+            <label>Item Name <input id="mTitle" placeholder="Zinger Burger"></label>
+            <label>Category <select id="mCategory"></select></label>
+            <label>Price (Rs.) <input id="mPrice" type="number" min="0" placeholder="550"></label>
+            <label>Image URL <input id="mImage" placeholder="https://... (khali chor do to auto image)"></label>
+            <label class="full">Description <textarea id="mDesc" rows="2" placeholder="Crispy, juicy, extra sauce..."></textarea></label>
+            <label>Active? <select id="mActive"><option value="true">Active — Show on site</option><option value="false">Hidden</option></select></label>
+            <label>Sort Order <input id="mSort" type="number" value="0"></label>
+          </div>
+          <div class="row-gap"><button class="btn btn-gold" onclick="saveMenuItem()">Save Item</button><button class="btn btn-ghost" onclick="resetMenuForm()">Clear Form</button></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px"><h3>All Menu Items (<span id="adminMenuCount">0</span>)</h3><div id="adminMenuList"></div></div>
+    </div>
+
+    <!-- DEALS TAB -->
+    <div class="atab-panel" id="panel-deals" style="display:none">
+      <div class="card">
+        <h3 id="dealFormTitle">New Deal</h3>
+        <input type="hidden" id="editDealId">
+        <div class="form-grid">
+          <label>Deal Title <input id="dTitle" placeholder="Family Deal — 2 Burgers + Fries"></label>
+          <label>Price (Rs.) <input id="dPrice" type="number" min="0" placeholder="1299"></label>
+          <label>Image URL <input id="dImage" placeholder="https://..."></label>
+          <label>Status <select id="dActive"><option value="true">Active</option><option value="false">Inactive</option></select></label>
+          <label class="full">Description <textarea id="dDesc" rows="2" placeholder="Kya kya shamil hai?"></textarea></label>
+        </div>
+        <div class="row-gap"><button class="btn btn-gold" onclick="saveDeal()">Save Deal</button><button class="btn btn-ghost" onclick="resetDealForm()">Clear</button></div>
+      </div>
+      <div class="card" style="margin-top:16px"><h3>All Deals</h3><div id="adminDealList"></div></div>
+    </div>
+
+    <!-- MENU CARD TAB -->
+    <div class="atab-panel" id="panel-menucard" style="display:none">
+      <div class="card">
+        <h3>Menu Card Image</h3>
+        <p class="muted">Poori menu ki ek hi photo yahan lagao. Site par Menu Card section me dikhegi.</p>
+        <label>Menu Card Image URL <input id="mcImage" placeholder="https://.../menu-card.jpg"></label>
+        <img id="mcPreview" src="" alt="" style="width:100%;max-width:520px;border-radius:14px;margin:12px 0;display:none" onerror="this.style.display='none'">
+        <div class="row-gap"><button class="btn btn-gold" onclick="saveMenuCard()">Save Menu Card</button><button class="btn btn-ghost" onclick="previewMenuCard()">Preview</button></div>
+      </div>
+    </div>
+
+    <!-- UPDATES TAB -->
+    <div class="atab-panel" id="panel-updates" style="display:none">
+      <div class="card">
+        <h3 id="updFormTitle">New Update</h3>
+        <input type="hidden" id="editUpdId">
+        <div class="form-grid">
+          <label>Title <input id="uTitle" placeholder="New: Malai Boti Roll!"></label>
+          <label>Photo URL <input id="uImage" placeholder="https://..."></label>
+          <label>Video URL (optional) <input id="uVideo" placeholder="https://...mp4 / YouTube link"></label>
+          <label>Status <select id="uActive"><option value="true">Published</option><option value="false">Draft / Hidden</option></select></label>
+          <label class="full">Text <textarea id="uDesc" rows="3" placeholder="Update ki detail likho..."></textarea></label>
+        </div>
+        <div class="row-gap"><button class="btn btn-gold" onclick="saveUpdate()">Publish Update</button><button class="btn btn-ghost" onclick="resetUpdateForm()">Clear</button></div>
+      </div>
+      <div class="card" style="margin-top:16px"><h3>All Updates</h3><div id="adminUpdateList"></div></div>
+    </div>
+
+    <!-- REVIEWS TAB -->
+    <div class="atab-panel" id="panel-reviews" style="display:none">
+      <div class="card">
+        <h3>Reviews Moderation</h3>
+        <div class="chips" style="margin-bottom:12px">
+          <button class="chip active" data-rf="pending" onclick="setReviewFilter('pending',this)">Pending</button>
+          <button class="chip" data-rf="approved" onclick="setReviewFilter('approved',this)">Approved</button>
+          <button class="chip" data-rf="rejected" onclick="setReviewFilter('rejected',this)">Rejected</button>
+          <button class="chip" data-rf="all" onclick="setReviewFilter('all',this)">All</button>
+        </div>
+        <div id="adminReviewList"></div>
+      </div>
+    </div>
+
+    <!-- SETTINGS TAB -->
+    <div class="atab-panel" id="panel-settings" style="display:none">
+      <div class="card">
+        <h3>Store, Contact, Delivery & Hours</h3>
+        <div class="form-grid">
+          <label>WhatsApp Number (92 se shuru, bina + ke) <input id="sWhats" placeholder="923001234567"></label>
+          <label>Delivery Radius (km) <input id="sRadius" type="number" min="1" max="50"></label>
+          <label>Min Order (Rs.) <input id="sMin" type="number" min="0"></label>
+          <label>Max Order (Rs.) <input id="sMax" type="number" min="0"></label>
+          <label>Delivery Fee (Rs.) <input id="sFee" type="number" min="0"></label>
+          <label>Free Delivery Above (Rs.) <input id="sFree" type="number" min="0"></label>
+          <label class="full">Address <input id="sAddress" placeholder="Full address"></label>
+          <label class="full">Google Maps Link <input id="sMaps" placeholder="https://maps.google.com/?q=..."></label>
+          <label class="full">Hero Background Image URL <input id="sHero" placeholder="https://..."></label>
+        </div>
+        <h4 style="margin-top:18px">Daily Hours</h4>
+        <div id="hoursEditor"></div>
+        <button class="btn btn-gold" style="margin-top:14px" onclick="saveSettings()">Save All Settings</button>
+        <p class="muted small">Settings save hotay hi site par live update ho jayengi.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
